@@ -9,6 +9,17 @@ package com.sysco.cdm.eiresolver.util;
 public class ResolverUtil {
 
     /**
+     * PURCHASING_ENTITY
+     * SUVC
+     * VENDOR
+     * HOUSE
+     * WHSE
+     * ITEM
+     */
+    private ResolverUtil() {
+    }
+
+    /**
      * Convert binary to decimal
      *
      * @param value : [String] Binary value
