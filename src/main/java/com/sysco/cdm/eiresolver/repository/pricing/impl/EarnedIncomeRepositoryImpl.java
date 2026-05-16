@@ -84,10 +84,13 @@ public class EarnedIncomeRepositoryImpl implements EarnedIncomeRepository {
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         pricingJdbcTemplate.update(
-                "INSERT INTO ei_term_type (name, processing_config) VALUES (:name, :processingConfig) " +
-                "ON DUPLICATE KEY UPDATE " +
-                "processing_config = VALUES(processing_config), " +
-                "ei_term_type_id = LAST_INSERT_ID(ei_term_type_id)",
+                """
+                INSERT INTO ei_term_type (name, processing_config)
+                VALUES (:name, :processingConfig)
+                ON DUPLICATE KEY UPDATE
+                    processing_config = VALUES(processing_config),
+                    ei_term_type_id = LAST_INSERT_ID(ei_term_type_id)
+                """,
                 params,
                 keyHolder
         );
