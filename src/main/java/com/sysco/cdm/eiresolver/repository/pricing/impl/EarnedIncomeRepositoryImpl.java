@@ -25,7 +25,6 @@ import java.util.Optional;
 @Repository
 public class EarnedIncomeRepositoryImpl implements EarnedIncomeRepository {
 
-
     private static final RowMapper<EarnedIncomeDefinition> ROW_MAPPER = (rs, rowNum) -> {
         String processingConfigJson = rs.getString("processing_config");
 

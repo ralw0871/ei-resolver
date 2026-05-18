@@ -1,5 +1,12 @@
 package com.sysco.cdm.eiresolver.util;
 
+import com.sysco.cdm.eiresolver.configuration.EiHierarchy;
+import org.springframework.util.CollectionUtils;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+
 /**
  * Resolver utility function
  *
@@ -8,34 +15,32 @@ package com.sysco.cdm.eiresolver.util;
  */
 public class ResolverUtil {
 
-    /**
-     * PURCHASING_ENTITY
-     * SUVC
-     * VENDOR
-     * HOUSE
-     * WHSE
-     * ITEM
-     */
     private ResolverUtil() {
     }
 
     /**
-     * Convert binary to decimal
+     * Calculate the total hierarchy value by summing the values of all provided hierarchy levels
      *
-     * @param value : [String] Binary value
-     * @return : [Integer] Converted decimal value
+     * @param hierarchy : [List<EiHierarchy>] List of hierarchy levels to sum
+     * @return : [Integer] Total combined hierarchy value, or 0 if the list is null or empty
      */
-    public static int binaryToDecimal(String value) {
-        return Integer.parseUnsignedInt(value, 2);
+    public static int hierarchyValue(List<EiHierarchy> hierarchy) {
+        if (CollectionUtils.isEmpty(hierarchy)) {
+            return 0;
+        }
+        return hierarchy.stream().mapToInt(EiHierarchy::getValue).sum();
     }
 
     /**
-     * Convert decimal to binary
+     * Derive the list of EiHierarchy levels represented by the given combined value.
+     * Each EiHierarchy level is a bitmask, so a bitwise AND is used to check presence.
      *
-     * @param value : [Integer] Decimal value
-     * @return : [String] Converted binary value
+     * @param value : [Integer] Combined hierarchy value
+     * @return : [List<EiHierarchy>] List of matching hierarchy levels
      */
-    public static String decimalToBinary(int value) {
-        return String.format("%6s", Integer.toBinaryString(value)).replace(' ', '0');
+    public static List<EiHierarchy> resolveHierarchy(int value) {
+        return Arrays.stream(EiHierarchy.values())
+                .filter(h -> (value & h.getValue()) != 0)
+                .collect(Collectors.toList());
     }
 }
